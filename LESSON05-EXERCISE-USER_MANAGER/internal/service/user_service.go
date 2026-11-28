@@ -42,7 +42,7 @@ func (us *userService) GetAllUsers(search string, page, limit int) ([]models.Use
 	}
 
 	start := (page - 1) * limit
-	if start >= len (filteredUsers) {
+	if start >= len(filteredUsers) {
 		return []models.User{}, nil
 	}
 
@@ -53,12 +53,12 @@ func (us *userService) GetAllUsers(search string, page, limit int) ([]models.Use
 
 	return filteredUsers[start:end], nil
 }
-
+ 
 func (us *userService) CreateUser(user models.User) (models.User, error) {
 	user.Email = utils.NormalizeString(user.Email)
 
 	if _, exist := us.repo.FindByEmail(user.Email); exist {
-		return models.User{}, utils.NewError("email already exis", utils.ErrCodeConflict)
+		return models.User{}, utils.NewError("email already exist", utils.ErrCodeConflict)
 	}
 
 	user.UUID = uuid.NewString()
@@ -86,7 +86,7 @@ func (us *userService) GetUserByUUID(uuid string) (models.User, error) {
 	return user, nil
 }
 
-func (us *userService) 	UpdateUser(uuid string, updateduser models.User) (models.User, error) {
+func (us *userService) UpdateUser(uuid string, updateduser models.User) (models.User, error) {
 	updateduser.Email = utils.NormalizeString(updateduser.Email)
 
 	if u, exist := us.repo.FindByEmail(updateduser.Email); exist && u.UUID != uuid {

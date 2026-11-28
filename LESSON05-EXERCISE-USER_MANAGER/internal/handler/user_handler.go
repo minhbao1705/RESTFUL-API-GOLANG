@@ -93,7 +93,7 @@ func (uh *UserHandler) GetUserByUUID(ctx *gin.Context) {
 
 	userDTO := dto.MapUserToDTO(user)
 
-	utils.ResponseSuccess(ctx, http.StatusCreated, &userDTO)
+	utils.ResponseSuccess(ctx, http.StatusOK, &userDTO)
 }
 
 func (uh *UserHandler) UpdateUser(ctx *gin.Context) {
