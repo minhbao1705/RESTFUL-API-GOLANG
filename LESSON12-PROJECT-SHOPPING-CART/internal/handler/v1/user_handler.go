@@ -1,6 +1,7 @@
 package v1handler
 
 import (
+	"fmt"
 	"log"
 	"net/http"
 	"time"
@@ -100,4 +101,9 @@ func (uh *UserHandler) DeleteUser(ctx *gin.Context) {
 	}
 
 	utils.ResponseStatusCode(ctx, http.StatusNoContent)
+}
+
+func (uh *UserHandler) PanicUser(ctx *gin.Context) {
+	var a []int
+	fmt.Println(a[1])
 }

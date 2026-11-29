@@ -33,7 +33,10 @@ func NewApplication(cfg *config.Config) *Application {
 
 	loadEnv()
 
-	r := gin.Default()
+	gin.SetMode(gin.DebugMode)
+	r := gin.New()
+
+	// r := gin.Default()
 
 	modules := []Module{
 		NewUserModule(),
