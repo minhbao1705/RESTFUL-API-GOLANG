@@ -3,12 +3,12 @@ package v1dto
 // Data Transfer obj -> DTO
 
 type UserDTO struct {
-	UUID     string `json:"uuid"`
-	Name     string `json:"full_name"`
-	Email    string `json:"email_address"`
-	Age      int    `json:"age"`
-	Status   string `json:"status"`
-	Level    string `json:"level"`
+	UUID   string `json:"uuid"`
+	Name   string `json:"full_name"`
+	Email  string `json:"email_address"`
+	Age    int    `json:"age"`
+	Status string `json:"status"`
+	Level  string `json:"level"`
 }
 
 type CreateUserInput struct {
@@ -40,7 +40,6 @@ func (input *UpdateUserInput) MapUpdateInputToModel() {
 func MapUserToDTO() *UserDTO {
 	return &UserDTO{}
 }
-
 
 func mapStatusText(status int) string {
 	switch status {

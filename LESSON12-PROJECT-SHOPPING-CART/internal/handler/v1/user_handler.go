@@ -5,7 +5,7 @@ import (
 	"log"
 	"net/http"
 	"time"
-	v1dto "user-management-api/dto/v1"
+	v1dto "user-management-api/internal/dto/v1"
 	v1service "user-management-api/internal/service/v1"
 	"user-management-api/internal/utils"
 	"user-management-api/internal/validation"
