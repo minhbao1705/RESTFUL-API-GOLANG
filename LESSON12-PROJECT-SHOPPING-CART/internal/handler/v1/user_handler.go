@@ -1,7 +1,9 @@
 package v1handler
 
 import (
+	"log"
 	"net/http"
+	"time"
 	v1dto "user-management-api/dto/v1"
 	v1service "user-management-api/internal/service/v1"
 	"user-management-api/internal/utils"
@@ -54,6 +56,10 @@ func (uh *UserHandler) CreateUser(ctx *gin.Context) {
 		utils.ResponseValidator(ctx, validation.HandleValidationErrors(err))
 		return
 	}
+
+	log.Println("🍺 Start processing")
+	time.Sleep(10 * time.Second)
+	log.Println("🍺 End processing")
 
 	utils.ResponseSuccess(ctx, http.StatusCreated, "")
 

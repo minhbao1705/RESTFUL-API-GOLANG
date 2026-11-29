@@ -7,7 +7,6 @@ type UserDTO struct {
 	Name     string `json:"full_name"`
 	Email    string `json:"email_address"`
 	Age      int    `json:"age"`
-	Password string `json:"password"`
 	Status   string `json:"status"`
 	Level    string `json:"level"`
 }

@@ -1,6 +1,9 @@
 include .env
 export
 
+SHELL := pwsh.exe
+.SHELLFLAGS := -NoProfile -Command
+
 CONN_STRING = postgresql://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(DB_NAME)?sslmode=$(DB_SSLMODE)
 
 MIGRATIONS_DIRS = internal/db/migrations
@@ -16,7 +19,7 @@ export-db:
 
 # Run server
 server:
-	go run .
+	cd cmd/api && go run .
 
 # Generate sqlc
 sqlc:
