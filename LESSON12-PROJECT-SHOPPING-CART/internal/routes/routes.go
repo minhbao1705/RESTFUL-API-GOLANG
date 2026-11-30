@@ -19,7 +19,7 @@ func RegisterRoutes(r *gin.Engine, routes ...Route) {
 
 	recoveryLogger := newLoggerWithPath("../../internal/logs/recovery.log", "warning")
 
-	rateLimiterLogger := newLoggerWithPath("../../internal/logs/recovery.log", "warning")
+	rateLimiterLogger := newLoggerWithPath("../../internal/logs/rate_limiter.log", "warning")
 
 	r.Use(
 		middleware.RateLimiterMiddleware(rateLimiterLogger),
