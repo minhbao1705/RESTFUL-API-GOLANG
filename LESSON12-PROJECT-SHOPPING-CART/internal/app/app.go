@@ -9,6 +9,8 @@ import (
 	"syscall"
 	"time"
 	"user-management-api/internal/config"
+	"user-management-api/internal/db"
+	"user-management-api/internal/db/sqlc"
 	"user-management-api/internal/routes"
 	"user-management-api/internal/validation"
 
@@ -26,6 +28,10 @@ type Application struct {
 	modules []Module
 }
 
+type ModuleContext struct {
+	DB sqlc.Querier
+}
+
 func NewApplication(cfg *config.Config) *Application {
 	if err := validation.InitValidator(); err != nil {
 		log.Fatalf("Validator init failed %v", err)
@@ -33,13 +39,14 @@ func NewApplication(cfg *config.Config) *Application {
 
 	loadEnv()
 
-	// gin.SetMode(gin.DebugMode)
-	// r := gin.New()
-
 	r := gin.Default()
 
+	ctx := &ModuleContext{
+		DB: db.DB,
+	}
+
 	modules := []Module{
-		NewUserModule(),
+		NewUserModule(ctx),
 	}
 
 	routes.RegisterRoutes(r, getModuleRoutes(modules)...)

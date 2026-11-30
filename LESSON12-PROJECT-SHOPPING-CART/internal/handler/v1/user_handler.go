@@ -1,10 +1,7 @@
 package v1handler
 
 import (
-	"fmt"
-	"log"
 	"net/http"
-	"time"
 	v1dto "user-management-api/internal/dto/v1"
 	v1service "user-management-api/internal/service/v1"
 	"user-management-api/internal/utils"
@@ -58,11 +55,16 @@ func (uh *UserHandler) CreateUser(ctx *gin.Context) {
 		return
 	}
 
-	log.Println("🍺 Start processing")
-	time.Sleep(10 * time.Second)
-	log.Println("🍺 End processing")
+	user := input.MapCreateInputToModel()
 
-	utils.ResponseSuccess(ctx, http.StatusCreated, "")
+	createdUser, err := uh.service.CreateUser(ctx, user)
+	if err != nil {
+		utils.ResponseError(ctx, err)
+	}
+
+	userDTO := v1dto.MapUserToDTO(createdUser)
+
+	utils.ResponseSuccess(ctx, http.StatusCreated, userDTO)
 
 }
 
@@ -101,9 +103,4 @@ func (uh *UserHandler) DeleteUser(ctx *gin.Context) {
 	}
 
 	utils.ResponseStatusCode(ctx, http.StatusNoContent)
-}
-
-func (uh *UserHandler) PanicUser(ctx *gin.Context) {
-	var a []int
-	fmt.Println(a[1])
 }
