@@ -11,7 +11,7 @@ type UserDTO struct {
 	UUID      string `json:"uuid"`
 	Name      string `json:"full_name"`
 	Email     string `json:"email_address"`
-	Age       int    `json:"age"`
+	Age       *int   `json:"age"`
 	Status    string `json:"status"`
 	Level     string `json:"level"`
 	CreatedAt string `json:"created_at"`
@@ -20,10 +20,10 @@ type UserDTO struct {
 type CreateUserInput struct {
 	Name     string `json:"name" binding:"required"`
 	Email    string `json:"email" binding:"required,email,email_advanced"`
-	Age      int    `json:"age" binding:"required,gt=0"`
+	Age      int    `json:"age" binding:"omitempty,gt=0"`
 	Password string `json:"password" binding:"required,min=8,password_strong"`
-	Status   int    `json:"status" binding:"required,oneof=1 2"`
-	Level    int    `json:"level" binding:"required,oneof=1 2"`
+	Status   int    `json:"status" binding:"required,oneof=1 2 3"`
+	Level    int    `json:"level" binding:"required,oneof=1 2 3"`
 }
 
 type UpdateUserInput struct {
@@ -31,8 +31,8 @@ type UpdateUserInput struct {
 	Email    string `json:"email" binding:"required,email,email_advanced"`
 	Age      int    `json:"age" binding:"required,gt=0"`
 	Password string `json:"password" binding:"omitempty,min=8,password_strong"`
-	Status   int    `json:"status" binding:"required,oneof=1 2"`
-	Level    int    `json:"level" binding:"required,oneof=1 2"`
+	Status   int    `json:"status" binding:"required,oneof=1 2 3"`
+	Level    int    `json:"level" binding:"required,oneof=1 2 3"`
 }
 
 func (input *CreateUserInput) MapCreateInputToModel() sqlc.CreateUserParams {
@@ -61,8 +61,15 @@ func MapUserToDTO(user sqlc.User) *UserDTO {
 	}
 
 	if user.UserAge != nil {
-		dto.Age = int(*user.UserAge)
+		age := int(*user.UserAge)
+		dto.Age = &age
 	}
+
+	// if user.UserDeletedAt.Valid{
+	// 	dto.DeletedAt = user.UserDeletedAt.Time.Format("2006-01-02 15:04:05")
+	// } else {
+	// 	dto.DeletedAt = ""
+	// }
 
 	return dto
 }
@@ -70,9 +77,11 @@ func MapUserToDTO(user sqlc.User) *UserDTO {
 func mapStatusText(status int) string {
 	switch status {
 	case 1:
-		return "Show"
+		return "Active"
 	case 2:
-		return "Hide"
+		return "Inactive"
+	case 3:
+		return "Banned"
 	default:
 		return "None"
 	}
@@ -81,8 +90,10 @@ func mapStatusText(status int) string {
 func mapLevelText(level int) string {
 	switch level {
 	case 1:
-		return "Admin"
+		return "Administrator"
 	case 2:
+		return "Moderator"
+	case 3:
 		return "Member"
 	default:
 		return "None"
